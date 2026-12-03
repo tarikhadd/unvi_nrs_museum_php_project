@@ -17,10 +17,10 @@ function url(string $path = ''): string
 
 ob_start();
 
-function layout_end(string $title = 'Muzej koda'): void
+function layout_end(string $title = 'Muzej koda', string $layout = 'layout'): void
 {
     $content = ob_get_clean();
-    require __DIR__ . '/templates/layout.php';
+    require __DIR__ . '/templates/' . $layout . '.php';
 }
 
 function e(?string $value): string

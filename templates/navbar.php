@@ -4,9 +4,8 @@
     <div class="container">
         <a class="navbar-brand fw-bold" href="<?= url() ?>">&lt;Muzej koda/&gt;</a>
 
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
-                data-bs-target="#mainNav" aria-controls="mainNav"
-                aria-expanded="false" aria-label="Otvori meni">
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+            aria-controls="mainNav" aria-expanded="false" aria-label="Otvori meni">
             <span class="navbar-toggler-icon"></span>
         </button>
 
@@ -16,13 +15,20 @@
                     <a class="nav-link <?= $current === 'index.php' ? 'active' : '' ?>" href="<?= url() ?>">Početna</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link <?= $current === 'gallery.php' ? 'active' : '' ?>" href="<?= url('gallery.php') ?>">Galerija</a>
+                    <a class="nav-link <?= $current === 'gallery.php' ? 'active' : '' ?>"
+                        href="<?= url('gallery.php') ?>">Galerija</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link <?= $current === 'pricing.php' ? 'active' : '' ?>" href="<?= url('pricing.php') ?>">Cijene</a>
+                    <a class="nav-link <?= $current === 'programs.php' ? 'active' : '' ?>"
+                        href="<?= url('programs.php') ?>">Programi</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link <?= $current === 'contact.php' ? 'active' : '' ?>" href="<?= url('contact.php') ?>">Kontakt</a>
+                    <a class="nav-link <?= $current === 'pricing.php' ? 'active' : '' ?>"
+                        href="<?= url('pricing.php') ?>">Cijene</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link <?= $current === 'contact.php' ? 'active' : '' ?>"
+                        href="<?= url('contact.php') ?>">Kontakt</a>
                 </li>
             </ul>
 

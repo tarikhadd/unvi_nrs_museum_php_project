@@ -16,17 +16,17 @@
                     <input type="email" class="form-control" id="email" name="email" required>
                 </div>
                 <div class="col-md-8">
-                    <label for="slot_id" class="form-label">Termin</label>
-                    <select class="form-select" id="slot_id" name="slot_id" required>
-                        <option value="">Odaberi termin...</option>
-                        <option value="1">12.12.2026 – 10:00 (Obilazak)</option>
-                        <option value="2">12.12.2026 – 14:00 (Radionica: Uvod u PHP)</option>
-                        <option value="3">13.12.2026 – 11:00 (Obilazak)</option>
+                    <label for="program_id" class="form-label">Program</label>
+                    <select class="form-select" id="program_id" name="program_id" required>
+                        <option value="">Odaberi program...</option>
+                        <option value="1">Vođeni obilazak: Prvi računari – 12.12.2026, 10:00</option>
+                        <option value="3">Retro gaming večer – 18.12.2026, 18:00</option>
                     </select>
                 </div>
                 <div class="col-md-4">
                     <label for="tickets" class="form-label">Broj ulaznica</label>
-                    <input type="number" class="form-control" id="tickets" name="tickets" min="1" max="10" value="1" required>
+                    <input type="number" class="form-control" id="tickets" name="tickets" min="1" max="10" value="1"
+                        required>
                 </div>
                 <div class="col-12">
                     <label for="note" class="form-label">Napomena (opcionalno)</label>
