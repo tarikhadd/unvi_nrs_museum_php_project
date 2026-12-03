@@ -1,0 +1,17 @@
+{
+    "name": "home/unvi_nrs_museum_php_project",
+    "autoload": {
+        "psr-4": {
+            "App\\": "src/"
+        }
+    },
+    "authors": [
+        {
+            "name": "tarikhadd",
+            "email": "tarikhad@outlook.com"
+        }
+    ],
+    "require": {
+        "php": ">=8.3"
+    }
+}
