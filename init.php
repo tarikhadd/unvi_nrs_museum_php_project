@@ -8,6 +8,13 @@ error_reporting(E_ALL);
 
 session_start();
 
+const BASE_URL = '/unvi_nrs_museum_php_project/public';
+
+function url(string $path = ''): string
+{
+    return BASE_URL . '/' . ltrim($path, '/');
+}
+
 ob_start();
 
 function layout_end(string $title = 'Muzej koda'): void
