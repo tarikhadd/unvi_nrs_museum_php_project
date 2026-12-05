@@ -1,13 +1,31 @@
-<?php require __DIR__ . '/../init.php'; ?>
+<?php
+require __DIR__ . '/../init.php';
+
+use App\Core\Auth;
+
+$errors = [];
+$email = $_POST['email'] ?? '';
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $errors = Auth::attemptToLogin($email, $_POST['password'] ?? '');
+
+    if (!$errors) {
+        header('Location: ' . url(Auth::isAdmin() ? 'admin/' : 'my-reservations.php'));
+        exit;
+    }
+}
+?>
 
 <div class="row justify-content-center">
     <div class="col-md-6 col-lg-4">
         <h1 class="h3 mb-4 text-center">Prijava</h1>
 
         <form method="post" class="card card-body shadow-sm">
+            <?php require __DIR__ . '/../templates/errors.php'; ?>
+
             <div class="mb-3">
                 <label for="email" class="form-label">Email</label>
-                <input type="email" class="form-control" id="email" name="email" required>
+                <input type="email" class="form-control" id="email" name="email" value="<?= e($email) ?>" required>
             </div>
             <div class="mb-3">
                 <label for="password" class="form-label">Lozinka</label>

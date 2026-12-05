@@ -1,13 +1,22 @@
 <?php
 declare(strict_types=1);
 
+use App\Core\Auth;
+
+// Composer autoload (klase iz src/)
 require __DIR__ . '/vendor/autoload.php';
 
+// Prikaz grešaka dok razvijaš (na hostingu ugasiti)
 ini_set('display_errors', '1');
 error_reporting(E_ALL);
 
+// Sesija za sve posjetioce
 session_start();
 
+// Skupljaj HTML stranice da ga layout može obmotati
+ob_start();
+
+// Osnovna adresa aplikacije (lokalno s /public, na hostingu prazno)
 const BASE_URL = '/unvi_nrs_museum_php_project/public';
 
 function url(string $path = ''): string
@@ -15,15 +24,33 @@ function url(string $path = ''): string
     return BASE_URL . '/' . ltrim($path, '/');
 }
 
-ob_start();
+// Sigurno ispisivanje teksta u HTML (zaštita od XSS)
+function e(?string $value): string
+{
+    return htmlspecialchars($value ?? '', ENT_QUOTES, 'UTF-8');
+}
 
+// Završi stranicu i ubaci je u layout
 function layout_end(string $title = 'Muzej koda', string $layout = 'layout'): void
 {
     $content = ob_get_clean();
     require __DIR__ . '/templates/' . $layout . '.php';
 }
 
-function e(?string $value): string
+// Zaštita stranica
+function requireLogin(): void
 {
-    return htmlspecialchars($value ?? '', ENT_QUOTES, 'UTF-8');
+    if (!Auth::isLoggedIn()) {
+        header('Location: ' . url('login.php'));
+        exit;
+    }
+}
+
+
+// Sve stranice u public/admin/ su automatski samo za admina
+if (stripos($_SERVER['SCRIPT_NAME'], '/admin/') !== false) {
+    if (!Auth::isAdmin()) {
+        header('Location: ' . url());
+        exit;
+    }
 }

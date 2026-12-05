@@ -1,5 +1,6 @@
 <?php
 require __DIR__ . '/../init.php';
+
 ?>
 
 <section class="p-5 mb-4 bg-body-tertiary rounded-3">
