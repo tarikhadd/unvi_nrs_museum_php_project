@@ -17,7 +17,7 @@
 <body class="d-flex flex-column min-vh-100">
 
     <video class="bg-video" autoplay muted loop playsinline>
-        <source src="<?= url('assets/bg-video/46967-449623730.mp4') ?>" type="video/mp4">
+        <source src="<?= url('assets/bg-video/153271-804933473.mp4') ?>" type="video/mp4">
     </video>
     <div class="bg-overlay"></div>
 
