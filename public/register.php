@@ -43,7 +43,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             </div>
             <button type="submit" class="btn btn-primary w-100">Registruj se</button>
             <div class="form-text text-center mt-2">
-                Nakon registracije bit ćete automatski prijavljeni.
+                Nakon registracije bit ćete prijavljeni, ali nalog nema dodatnih funkcija dok ga administrator ne
+                odobri.
             </div>
         </form>
 

@@ -41,6 +41,8 @@
         <?php unset($_SESSION['success']); ?>
     <?php endif; ?>
 
+
+
     <script src="<?= url('assets/vendor/bootstrap-v5.3/js/bootstrap.bundle.min.js') ?>"></script>
     <script>
         const toast = document.getElementById('successToast');

@@ -10,9 +10,12 @@ require __DIR__ . '/../init.php';
             Od bušenih kartica do modernih frameworka. Prošetajte kroz historiju
             računara i programiranja.
         </p>
-        <a href="reservation.php" class="btn btn-primary btn-lg">Rezerviši posjetu</a>
-        <a href="history.php" class="btn btn-outline-secondary btn-lg ms-2">Pogledaj historiju koda i programskih
-            jezika</a>
+        <div class="d-grid gap-2 d-md-flex">
+            <a href="<?= url('reservation.php') ?>" class="btn btn-primary btn-lg">Rezerviši posjetu</a>
+            <a href="<?= url('history.php') ?>" class="btn btn-outline-secondary btn-lg">
+                Pogledaj historiju koda i programskih jezika
+            </a>
+        </div>
     </div>
 </section>
 
