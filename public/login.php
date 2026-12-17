@@ -10,7 +10,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $errors = Auth::attemptToLogin($email, $_POST['password'] ?? '');
 
     if (!$errors) {
-        header('Location: ' . url(Auth::isAdmin() ? 'admin/' : 'my-reservations.php'));
+        header('Location: ' . url(Auth::isAdmin() ? 'admin/' : ''));
         exit;
     }
 }
@@ -19,6 +19,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <div class="row justify-content-center">
     <div class="col-md-6 col-lg-4">
         <h1 class="h3 mb-4 text-center">Prijava</h1>
+
+        <div class="alert alert-info small">
+            <strong>Demo pristup (admin):</strong><br>
+            Email: <code>admin@admin.com</code><br>
+            Lozinka: <code>12345678</code>
+        </div>
 
         <form method="post" class="card card-body shadow-sm">
             <?php require __DIR__ . '/../templates/errors.php'; ?>

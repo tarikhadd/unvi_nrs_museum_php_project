@@ -2,9 +2,11 @@
 use App\Core\Auth;
 
 $current = basename($_SERVER['SCRIPT_NAME']);
+$userName = $_SESSION['user_name'] ?? '';
+$initial = mb_strtoupper(mb_substr($userName, 0, 1));
 ?>
 
-<nav class="navbar navbar-expand-lg bg-dark" data-bs-theme="dark">
+<nav class="navbar navbar-expand-lg bg-dark bg-opacity-75" data-bs-theme="dark">
     <div class="container">
         <a class="navbar-brand fw-bold" href="<?= url() ?>">&lt;Muzej koda/&gt;</a>
 
@@ -19,12 +21,12 @@ $current = basename($_SERVER['SCRIPT_NAME']);
                     <a class="nav-link <?= $current === 'index.php' ? 'active' : '' ?>" href="<?= url() ?>">Početna</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link <?= $current === 'gallery.php' ? 'active' : '' ?>"
-                        href="<?= url('gallery.php') ?>">Galerija</a>
-                </li>
-                <li class="nav-item">
                     <a class="nav-link <?= $current === 'programs.php' ? 'active' : '' ?>"
                         href="<?= url('programs.php') ?>">Programi</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link <?= $current === 'history.php' ? 'active' : '' ?>"
+                        href="<?= url('history.php') ?>">Historija</a>
                 </li>
                 <li class="nav-item">
                     <a class="nav-link <?= $current === 'pricing.php' ? 'active' : '' ?>"
@@ -36,24 +38,29 @@ $current = basename($_SERVER['SCRIPT_NAME']);
                 </li>
             </ul>
 
-            <ul class="navbar-nav align-items-lg-center gap-lg-2">
-                <?php if (Auth::isAdmin()): ?>
-                    <li class="nav-item">
-                        <a class="nav-link" href="<?= url('admin/') ?>">Admin panel</a>
-                    </li>
-                <?php elseif (Auth::isLoggedIn()): ?>
-                    <li class="nav-item">
-                        <a class="nav-link <?= $current === 'my-reservations.php' ? 'active' : '' ?>"
-                            href="<?= url('my-reservations.php') ?>">Moje rezervacije</a>
-                    </li>
-                <?php endif; ?>
+            <ul class="navbar-nav align-items-lg-center gap-lg-3">
+                <li class="nav-item">
+                    <a class="btn btn-primary" href="<?= url('reservation.php') ?>">Rezerviši</a>
+                </li>
 
                 <?php if (Auth::isLoggedIn()): ?>
-                    <li class="nav-item">
-                        <span class="navbar-text small"><?= e($_SESSION['user_name']) ?></span>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="<?= url('logout.php') ?>">Odjava</a>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle d-flex align-items-center gap-2" href="#" role="button"
+                            data-bs-toggle="dropdown" aria-expanded="false">
+                            <span
+                                class="rounded-circle bg-primary text-white fw-semibold d-inline-flex align-items-center justify-content-center"
+                                style="width: 34px; height: 34px;"><?= e($initial) ?></span>
+                            <span><?= e($userName) ?></span>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <?php if (Auth::isAdmin()): ?>
+                                <li><a class="dropdown-item" href="<?= url('admin/') ?>">Admin panel</a></li>
+                                <li>
+                                    <hr class="dropdown-divider">
+                                </li>
+                            <?php endif; ?>
+                            <li><a class="dropdown-item text-danger" href="<?= url('logout.php') ?>">Odjava</a></li>
+                        </ul>
                     </li>
                 <?php else: ?>
                     <li class="nav-item">
@@ -61,10 +68,6 @@ $current = basename($_SERVER['SCRIPT_NAME']);
                             href="<?= url('login.php') ?>">Prijava</a>
                     </li>
                 <?php endif; ?>
-
-                <li class="nav-item">
-                    <a class="btn btn-primary" href="<?= url('reservation.php') ?>">Rezerviši</a>
-                </li>
             </ul>
         </div>
     </div>

@@ -1,4 +1,22 @@
-<?php require __DIR__ . '/../../init.php'; ?>
+<?php
+require __DIR__ . '/../../init.php';
+
+use App\Models\Program;
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['id'])) {
+    $program = Program::readById((int) $_POST['id']);
+
+    if ($program) {
+        $program->delete();
+        $_SESSION['success'] = 'Program je obrisan.';
+    }
+
+    header('Location: ' . url('admin/programs.php'));
+    exit;
+}
+
+$programs = Program::read();
+?>
 
 <div class="d-flex justify-content-between align-items-center mb-4">
     <h1 class="mb-0">Programi</h1>
@@ -12,39 +30,34 @@
                 <tr>
                     <th>Program</th>
                     <th>Datum i vrijeme</th>
-                    <th>Popunjenost</th>
+                    <th>Broj mjesta</th>
                     <th class="text-end">Akcije</th>
                 </tr>
             </thead>
             <tbody>
-                <tr>
-                    <td class="fw-semibold">Vođeni obilazak: Prvi računari</td>
-                    <td>12.12.2026 – 10:00</td>
-                    <td style="min-width: 160px">
-                        <div class="small mb-1">12 / 20</div>
-                        <div class="progress" style="height: 6px">
-                            <div class="progress-bar" style="width: 60%"></div>
-                        </div>
-                    </td>
-                    <td class="text-end">
-                        <a href="<?= url('admin/program-form.php?id=1') ?>" class="btn btn-sm btn-outline-secondary">Izmijeni</a>
-                        <button class="btn btn-sm btn-outline-danger">Obriši</button>
-                    </td>
-                </tr>
-                <tr>
-                    <td class="fw-semibold">Radionica: Uvod u PHP</td>
-                    <td>12.12.2026 – 14:00</td>
-                    <td>
-                        <div class="small mb-1">12 / 12 <span class="badge text-bg-secondary ms-1">Popunjeno</span></div>
-                        <div class="progress" style="height: 6px">
-                            <div class="progress-bar bg-danger" style="width: 100%"></div>
-                        </div>
-                    </td>
-                    <td class="text-end">
-                        <a href="<?= url('admin/program-form.php?id=2') ?>" class="btn btn-sm btn-outline-secondary">Izmijeni</a>
-                        <button class="btn btn-sm btn-outline-danger">Obriši</button>
-                    </td>
-                </tr>
+                <?php if (!$programs): ?>
+                    <tr>
+                        <td colspan="4" class="text-center text-secondary py-4">Još nema programa.</td>
+                    </tr>
+                <?php endif; ?>
+
+                <?php foreach ($programs as $program): ?>
+                    <tr>
+                        <td class="fw-semibold"><?= $program->title ?></td>
+                        <td><?= $program->startsAt->format('d.m.Y – H:i') ?></td>
+                        <td><?= $program->capacity ?></td>
+                        <td class="text-end">
+                            <a href="<?= url('admin/program-form.php?id=' . $program->id) ?>"
+                                class="btn btn-sm btn-outline-secondary">Izmijeni</a>
+
+                            <form method="post" class="d-inline"
+                                onsubmit="return confirm('Obrisati program i sve njegove rezervacije?');">
+                                <input type="hidden" name="id" value="<?= $program->id ?>">
+                                <button type="submit" class="btn btn-sm btn-outline-danger">Obriši</button>
+                            </form>
+                        </td>
+                    </tr>
+                <?php endforeach; ?>
             </tbody>
         </table>
     </div>

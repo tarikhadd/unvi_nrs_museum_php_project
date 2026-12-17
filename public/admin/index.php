@@ -1,70 +1,83 @@
-<?php require __DIR__ . '/../../init.php'; ?>
+<?php
+require __DIR__ . '/../../init.php';
+
+use App\Models\Reservation;
+
+// otkazivanje ili brisanje
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['id'])) {
+    $reservation = Reservation::readById((int) $_POST['id']);
+
+    if ($reservation && $_POST['action'] === 'cancel') {
+        $reservation->cancel();
+        $_SESSION['success'] = 'Rezervacija je otkazana.';
+    }
+
+    if ($reservation && $_POST['action'] === 'delete') {
+        $reservation->delete();
+        $_SESSION['success'] = 'Rezervacija je obrisana.';
+    }
+
+    header('Location: ' . url('admin/'));
+    exit;
+}
+
+$reservations = Reservation::read();
+?>
 
 <h1 class="mb-4">Rezervacije</h1>
-
-<div class="row g-3 mb-4">
-    <div class="col-md-4">
-        <div class="card card-body stat-card">
-            <span class="text-secondary small">Aktivne rezervacije</span>
-            <span class="stat-value">24</span>
-        </div>
-    </div>
-    <div class="col-md-4">
-        <div class="card card-body stat-card">
-            <span class="text-secondary small">Danas</span>
-            <span class="stat-value">5</span>
-        </div>
-    </div>
-    <div class="col-md-4">
-        <div class="card card-body stat-card">
-            <span class="text-secondary small">Nove poruke</span>
-            <span class="stat-value">3</span>
-        </div>
-    </div>
-</div>
 
 <div class="card">
     <div class="table-responsive">
         <table class="table table-hover align-middle mb-0">
-            <thead>
+            <thead class="table-light">
                 <tr>
                     <th>Gost</th>
-                    <th>Termin</th>
+                    <th>Program</th>
                     <th>Ulaznice</th>
                     <th>Status</th>
-                    <th>Podsjetnik</th>
                     <th class="text-end">Akcije</th>
                 </tr>
             </thead>
             <tbody>
-                <tr>
-                    <td>
-                        <div class="fw-semibold">Amar Hodžić</div>
-                        <div class="text-secondary small">amar@example.com</div>
-                    </td>
-                    <td>12.12.2026 – 10:00<br><span class="text-secondary small">Obilazak</span></td>
-                    <td>2</td>
-                    <td><span class="badge">Aktivna</span></td>
-                    <td class="text-secondary small">Nije poslan</td>
-                    <td class="text-end">
-                        <button class="btn btn-sm btn-outline-secondary">Pošalji podsjetnik</button>
-                        <button class="btn btn-sm btn-outline-danger">Otkaži</button>
-                    </td>
-                </tr>
-                <tr>
-                    <td>
-                        <div class="fw-semibold">Lejla Begić</div>
-                        <div class="text-secondary small">lejla@example.com</div>
-                    </td>
-                    <td>12.12.2026 – 14:00<br><span class="text-secondary small">Radionica: Uvod u PHP</span></td>
-                    <td>1</td>
-                    <td><span class="badge">Aktivna</span></td>
-                    <td class="text-secondary small">10.12.2026 09:00</td>
-                    <td class="text-end">
-                        <button class="btn btn-sm btn-outline-secondary" disabled>Poslano</button>
-                        <button class="btn btn-sm btn-outline-danger">Otkaži</button>
-                    </td>
-                </tr>
+                <?php if (!$reservations): ?>
+                    <tr>
+                        <td colspan="5" class="text-center text-secondary py-4">Još nema rezervacija.</td>
+                    </tr>
+                <?php endif; ?>
+
+                <?php foreach ($reservations as $r): ?>
+                    <tr>
+                        <td>
+                            <div class="fw-semibold"><?= e($r->name) ?></div>
+                            <div class="text-secondary small"><?= e($r->email) ?></div>
+                        </td>
+                        <td>
+                            <?= $r->programTitle ?><br>
+                            <span class="text-secondary small"><?= $r->programStartsAt->format('d.m.Y – H:i') ?></span>
+                        </td>
+                        <td><?= $r->tickets ?></td>
+                        <td>
+                            <?php if ($r->status === 'active'): ?>
+                                <span class="badge text-bg-success">Aktivna</span>
+                            <?php else: ?>
+                                <span class="badge text-bg-secondary">Otkazana</span>
+                            <?php endif; ?>
+                        </td>
+                        <td class="text-end">
+                            <form method="post" class="d-inline">
+                                <input type="hidden" name="id" value="<?= $r->id ?>">
+
+                                <?php if ($r->status === 'active'): ?>
+                                    <button type="submit" name="action" value="cancel" class="btn btn-sm btn-outline-secondary"
+                                        onclick="return confirm('Otkazati rezervaciju?');">Otkaži</button>
+                                <?php endif; ?>
+
+                                <button type="submit" name="action" value="delete" class="btn btn-sm btn-outline-danger"
+                                    onclick="return confirm('Trajno obrisati rezervaciju?');">Obriši</button>
+                            </form>
+                        </td>
+                    </tr>
+                <?php endforeach; ?>
             </tbody>
         </table>
     </div>

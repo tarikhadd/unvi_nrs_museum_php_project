@@ -24,10 +24,6 @@
                             href="<?= url('admin/') ?>">Rezervacije</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link text-white <?= in_array($current, ['gallery.php', 'gallery-form.php']) ? 'active' : '' ?>"
-                            href="<?= url('admin/gallery.php') ?>">Galerija</a>
-                    </li>
-                    <li class="nav-item">
                         <a class="nav-link text-white <?= $current === 'messages.php' ? 'active' : '' ?>"
                             href="<?= url('admin/messages.php') ?>">Poruke</a>
                     </li>
