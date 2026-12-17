@@ -11,7 +11,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $errors = Auth::register($name, $email, $_POST['password'] ?? '', $_POST['password_confirm'] ?? '');
 
     if (!$errors) {
-        header('Location: ' . url('my-reservations.php'));
+        header('Location: ' . url(''));
         exit;
     }
 }

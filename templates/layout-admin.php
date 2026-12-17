@@ -46,10 +46,31 @@
                 <?= $content ?>
             </main>
 
+            <?php if (!empty($_SESSION['success'])): ?>
+                <div class="toast-container position-fixed bottom-0 end-0 p-3">
+                    <div id="successToast" class="toast align-items-center text-bg-success border-0" role="alert">
+                        <div class="d-flex">
+                            <div class="toast-body"><?= e($_SESSION['success']) ?></div>
+                            <button type="button" class="btn-close btn-close-white me-2 m-auto"
+                                data-bs-dismiss="toast"></button>
+                        </div>
+                    </div>
+                </div>
+                <?php unset($_SESSION['success']); ?>
+            <?php endif; ?>
+
         </div>
     </div>
 
     <script src="<?= url('assets/vendor/bootstrap-v5.3/js/bootstrap.bundle.min.js') ?>"></script>
+    <script>
+        const toast = document.getElementById('successToast');
+        if (toast) {
+            new bootstrap.Toast(toast, {
+                delay: 4000
+            }).show();
+        }
+    </script>
 </body>
 
 </html>

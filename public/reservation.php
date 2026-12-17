@@ -38,7 +38,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 
     if (!$errors) {
-        Reservation::create($programId, null, $name, $email, $tickets);
+        Reservation::create($programId, $name, $email, $tickets);
 
         $_SESSION['success'] = 'Rezervacija je uspješna. Vidimo se!';
         header('Location: ' . url('programs.php'));

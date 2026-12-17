@@ -20,12 +20,12 @@ class Reservation
     public ?DateTime $programStartsAt = null;
 
     // ---------- CREATE ----------
-    public static function create(int $programId, ?int $userId, string $name, string $email, int $tickets): void
+    public static function create(int $programId, string $name, string $email, int $tickets): void
     {
         $stmt = Database::connect()->prepare(
-            'INSERT INTO reservations (program_id, user_id, name, email, tickets) VALUES (?, ?, ?, ?, ?)'
+            'INSERT INTO reservations (program_id, name, email, tickets) VALUES (?, ?, ?, ?)'
         );
-        $stmt->execute([$programId, $userId, $name, $email, $tickets]);
+        $stmt->execute([$programId, $name, $email, $tickets]);
     }
 
     // ---------- READ ----------
@@ -76,7 +76,6 @@ class Reservation
         $r = new self();
         $r->id = (int) $row['id'];
         $r->programId = (int) $row['program_id'];
-        $r->userId = $row['user_id'] !== null ? (int) $row['user_id'] : null;
         $r->name = $row['name'];
         $r->email = $row['email'];
         $r->tickets = (int) $row['tickets'];

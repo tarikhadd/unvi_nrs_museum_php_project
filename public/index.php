@@ -11,7 +11,8 @@ require __DIR__ . '/../init.php';
             računara i programiranja.
         </p>
         <a href="reservation.php" class="btn btn-primary btn-lg">Rezerviši posjetu</a>
-        <a href="gallery.php" class="btn btn-outline-secondary btn-lg ms-2">Pogledaj galeriju</a>
+        <a href="history.php" class="btn btn-outline-secondary btn-lg ms-2">Pogledaj historiju koda i programskih
+            jezika</a>
     </div>
 </section>
 
