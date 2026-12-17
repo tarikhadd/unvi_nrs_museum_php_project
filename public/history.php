@@ -17,7 +17,7 @@ $events = [
 ?>
 
 <h1 class="mb-1">Historija koda</h1>
-<p class="text-secondary mb-5">Kratki pregled trenutaka koji su oblikovali računare i programiranje.</p>
+<p class="text-light mb-5">Kratki pregled trenutaka koji su oblikovali računare i programiranje.</p>
 
 <div class="row g-4">
     <?php foreach ($events as [$year, $title, $text]): ?>
