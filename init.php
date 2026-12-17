@@ -3,8 +3,15 @@ declare(strict_types=1);
 
 use App\Core\Auth;
 
-// Composer autoload (klase iz src/)
-require __DIR__ . '/vendor/autoload.php';
+// Automatsko učitavanje klasa iz src/
+// npr. App\Models\Program → src/Models/Program.php
+spl_autoload_register(function ($class) {
+    $file = __DIR__ . '/src/' . str_replace(['App\\', '\\'], ['', '/'], $class) . '.php';
+
+    if (is_file($file)) {
+        require $file;
+    }
+});
 
 // Prikaz grešaka dok razvijaš (na hostingu ugasiti)
 ini_set('display_errors', '1');
@@ -36,16 +43,6 @@ function layout_end(string $title = 'Muzej koda', string $layout = 'layout'): vo
     $content = ob_get_clean();
     require __DIR__ . '/templates/' . $layout . '.php';
 }
-
-// Zaštita stranica
-function requireLogin(): void
-{
-    if (!Auth::isLoggedIn()) {
-        header('Location: ' . url('login.php'));
-        exit;
-    }
-}
-
 
 // Sve stranice u public/admin/ su automatski samo za admina
 if (stripos($_SERVER['SCRIPT_NAME'], '/admin/') !== false) {
