@@ -76,7 +76,7 @@ $initial = mb_strtoupper(mb_substr($userName, 0, 1));
 
 
 <?php if (Auth::isLoggedIn() && !Auth::isAdmin()): ?>
-    <marquee class="container py-2 small text-warning">
+    <span class="container py-2 small text-warning">
         Nalog čeka odobrenje administratora. Do tada nema dodatnih funkcija.
-    </marquee>
+    </span>
 <?php endif; ?>
